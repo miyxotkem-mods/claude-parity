@@ -2,6 +2,10 @@
 
 Makes Antigravity behave like Claude Code: same working style and rules, ponytail, superpowers, graphify and impeccable skills, and the same connectors. Everything of its own lives in one plugin, so it can be disabled or removed in one move.
 
+**Which instructions are yours:**
+- **Antigravity** (or any non-Claude agent): follow this README only. **Ignore the `claude/` folder** — it sets up Claude Code and must not be applied to you.
+- **Claude Code**: ignore this README and `setup.ps1`; follow `claude/agent-setup.md` instead.
+
 ## Before you start (the user does this)
 
 - Antigravity installed and signed in.
