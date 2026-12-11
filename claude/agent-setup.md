@@ -2,7 +2,7 @@
 
 > **STOP if you are not Claude Code.** This file is only for Claude Code. If you are Antigravity, Gemini or any other agent: do nothing from this file and follow `README.md` at the repo root instead.
 
-> **Người dùng:** đưa Claude Code (tài khoản/máy mới) link repo `https://github.com/miyxotkem/claude-parity` kèm câu: *"Làm theo claude/agent-setup.md trong repo này để setup cho tui."* (hoặc gửi nguyên file này). Trước đó, tự làm Phần A — Claude không làm được.
+> **Người dùng:** đưa Claude Code (tài khoản/máy mới) link repo `https://github.com/miyxotkem-mods/claude-parity` kèm câu: *"Làm theo claude/agent-setup.md trong repo này để setup cho tui."* (hoặc gửi nguyên file này). Trước đó, tự làm Phần A — Claude không làm được.
 > Cập nhật lần cuối: 2026-12-12. Nguồn: cấu hình thật trên tài khoản chính (Windows).
 > Antigravity không dùng file này — nó làm theo `README.md` ở gốc repo.
 

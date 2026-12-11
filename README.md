@@ -10,7 +10,7 @@ Makes Antigravity behave like Claude Code: same working style and rules, ponytai
 
 - Antigravity installed and signed in.
 - Git for Windows, Node.js LTS (for Playwright), Python 3.12 + pip (for graphify).
-- Signed in to GitHub on this machine if this repo is private (`gh auth login`).
+- Signed in to GitHub (`gh auth login`) with an account that can read the private repo `miyxotkem-mods/claude-parity`.
 
 ## Setup (for the Antigravity agent)
 
