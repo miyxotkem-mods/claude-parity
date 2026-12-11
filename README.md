@@ -28,7 +28,7 @@ If you were given this repo's link and asked to set it up, on Windows:
    - Default model: newest **Claude Opus** if offered, else the strongest Gemini.
    - Theme dark, notifications on.
    - Terminal commands: ask/review. Never auto-run everything.
-6. Report as a table: item | status (done / already existed / skipped + why) | what the user must do by hand. Then tell the user to restart Antigravity, sign in to the connectors (Gmail, Drive, Docs, Sheets, Slides, Calendar, Canva, Figma, Supabase, Cloudflare), and start a new conversation so the rules load.
+6. Report as a table: item | status (done / already existed / skipped + why) | what the user must do by hand. Then tell the user to restart Antigravity, sign in to the connectors (Gmail, Drive, Docs, Sheets, Slides, Calendar, Canva, Figma, Supabase, Cloudflare, Firebase), and start a new conversation so the rules load.
 
 The clone can be deleted afterwards: `agy plugin install` copies the plugin into `~/.gemini/config/plugins/claude-parity`.
 
@@ -43,6 +43,7 @@ Only want this plugin, not the others? `agy plugin install <this repo's URL>` is
 | `superpowers` (partners) | brainstorming, debugging, TDD, plan skills |
 | `canva`, `figma`, `supabase`, `cloudflare` (partners) | same connectors as Claude |
 | `gmail`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `gcalendar` (official) | same connectors as Claude |
+| `firebase`, `gemini-api` (official) | Firebase and Gemini API tools |
 | `pip install graphifyy` (if `graphify` is missing) | CLI the graphify skill runs |
 
 Plugins already installed are skipped; `claude-parity` itself is always reinstalled so the newest version lands.
@@ -50,7 +51,7 @@ Plugins already installed are skipped; `claude-parity` itself is always reinstal
 ## Not included, and why
 
 - **Hooks** (graphify guard, impeccable detector): graphify has no Antigravity hook (`graphify antigravity install` only writes rules), and impeccable's installer set up no Antigravity hook on the source machine either. The rules in `AGENTS.md` cover the graphify workflow instead.
-- **Notion, Firebase**: no Antigravity plugin installed on the source machine to copy from. Add them from Antigravity's plugin list if needed.
+- **Notion**: no Antigravity plugin installed on the source machine to copy from. Add it from Antigravity's plugin list if needed.
 - **Claude-only things**: skins, token-rings, theme-examples, agy-delegate (it delegates *to* Antigravity), Claude app built-ins (Claude Docs, artifacts, computer use, scheduled tasks).
 - Antigravity user settings, permission grants and Orca hooks are machine-specific.
 

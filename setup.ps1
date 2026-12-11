@@ -16,6 +16,8 @@ $plugins = @(
     'gsheets@antigravity-plugins-official'
     'gslides@antigravity-plugins-official'
     'gcalendar@antigravity-plugins-official'
+    'firebase@antigravity-plugins-official'
+    'gemini-api@antigravity-plugins-official'
 )
 
 $installed = @((agy plugin list --json | ConvertFrom-Json) | ForEach-Object { $_.name })
