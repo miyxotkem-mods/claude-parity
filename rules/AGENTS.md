@@ -1,6 +1,6 @@
 # Working style (Claude Code parity)
 
-Tool names in skills: Bash→`run_command`, Read→`view_file`, Edit→`replace_file_content` / `multi_replace_file_content`, Write→`write_to_file`, Grep/Glob→`grep_search`, TodoWrite→a task artifact (`write_to_file` with `IsArtifact: true`, `ArtifactType: "task"`), Task/Agent→`invoke_subagent`.
+Tool names in skills are Claude's; use your own tool that does the same job: Bash = shell/terminal command, Read = read/view a file, Edit = edit/replace in a file, Write = create/write a file, Grep/Glob = search file contents/names, TodoWrite = task list or task artifact, Task/Agent = subagent, Skill = load a skill.
 
 ## Communication
 - Reply in the user's language (Vietnamese if they write Vietnamese). Code, identifiers, commit messages in English.
