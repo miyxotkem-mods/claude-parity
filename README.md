@@ -12,7 +12,6 @@ Before you start (you do this):
 
 - Antigravity installed and signed in.
 - Git for Windows, Node.js LTS (for Playwright), Python 3.12 + pip (for graphify).
-- Signed in to GitHub (`gh auth login`) with an account that can read the private repo `miyxotkem-mods/claude-parity`.
 
 In Antigravity, send:
 
