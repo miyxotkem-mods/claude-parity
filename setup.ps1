@@ -1,28 +1,53 @@
-# One-shot setup: makes Antigravity behave like Claude Code on this machine.
-# Run from the cloned repo:  powershell -ExecutionPolicy Bypass -File .\setup.ps1
+# Makes Antigravity behave like Claude Code on this machine.
+#   powershell -ExecutionPolicy Bypass -File .\setup.ps1 -DryRun   # show the plan, change nothing
+#   powershell -ExecutionPolicy Bypass -File .\setup.ps1           # do it
+param([switch]$DryRun)
+
+$plugins = @(
+    'https://github.com/DietrichGebert/ponytail'   # -> ponytail
+    'superpowers@antigravity-plugins-partners'
+    'canva@antigravity-plugins-partners'
+    'figma@antigravity-plugins-partners'
+    'supabase@antigravity-plugins-partners'
+    'cloudflare@antigravity-plugins-partners'
+    'gmail@antigravity-plugins-official'
+    'gdrive@antigravity-plugins-official'
+    'gdocs@antigravity-plugins-official'
+    'gsheets@antigravity-plugins-official'
+    'gslides@antigravity-plugins-official'
+    'gcalendar@antigravity-plugins-official'
+)
+
+$installed = @((agy plugin list --json | ConvertFrom-Json) | ForEach-Object { $_.name })
 $failed = @()
 
 function Install-Plugin($target) {
+    if ($DryRun) { Write-Host "INSTALL $target"; return }
     Write-Host "== agy plugin install $target"
     agy plugin install $target
     if ($LASTEXITCODE -ne 0) { $script:failed += $target }
 }
 
-# This repo: working-style rules, ponytail always-on rule, graphify + impeccable skills, Cloudflare + Playwright MCP.
+# This repo is always (re)installed so the newest rules and skills land.
 Install-Plugin $PSScriptRoot
-# Same plugins Claude Code uses.
-Install-Plugin 'https://github.com/DietrichGebert/ponytail'
-Install-Plugin 'superpowers@antigravity-plugins-partners'
-# Same connectors Claude has (Canva, Figma, Supabase, Cloudflare, Google).
-'canva', 'figma', 'supabase', 'cloudflare' | ForEach-Object { Install-Plugin "$_@antigravity-plugins-partners" }
-'gmail', 'gdrive', 'gdocs', 'gcalendar' | ForEach-Object { Install-Plugin "$_@antigravity-plugins-official" }
+foreach ($p in $plugins) {
+    $name = ($p -split '[@/]')[0]
+    if ($p -like 'https://*') { $name = ($p -split '/')[-1] }
+    if ($installed -contains $name) { Write-Host "SKIP    $name (already installed)"; continue }
+    Install-Plugin $p
+}
 
 # graphify skill needs the graphify CLI.
-if (-not (Get-Command graphify -ErrorAction SilentlyContinue)) {
+if (Get-Command graphify -ErrorAction SilentlyContinue) {
+    Write-Host 'SKIP    graphify CLI (already installed)'
+} elseif ($DryRun) {
+    Write-Host 'INSTALL pip install graphifyy'
+} else {
     Write-Host '== pip install graphifyy'
     pip install graphifyy
     if ($LASTEXITCODE -ne 0) { $failed += 'pip install graphifyy' }
 }
 
+if ($DryRun) { exit 0 }
 if ($failed) { Write-Host "FAILED: $($failed -join ', ')"; exit 1 }
-Write-Host 'Done. Restart Antigravity, then sign in to the connectors when it asks.'
+Write-Host 'Done. Restart Antigravity, sign in to the connectors, then start a new conversation so the rules load.'
