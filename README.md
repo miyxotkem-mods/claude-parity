@@ -23,7 +23,7 @@ If you were given this repo's link and asked to set it up, on Windows:
    powershell -ExecutionPolicy Bypass -File .\setup.ps1
    ```
    It must end with `Done.` If it prints `FAILED: ...`, show that line and the output above it.
-4. Don't touch `~/.gemini/GEMINI.md`, `~/.gemini/settings.json` or `~/.gemini/config/hooks.json` (Orca hooks live there).
+4. Don't create or edit `~/.gemini/GEMINI.md` (ponytail's Gemini CLI extension covers it), and don't touch `~/.gemini/settings.json` or `~/.gemini/config/hooks.json` (Orca hooks live there).
 5. Settings: the user changes these in Antigravity's settings (or you do, if you have a settings tool and they said ok):
    - Default model: newest **Claude Opus** if offered, else the strongest Gemini.
    - Theme dark, notifications on.
@@ -45,6 +45,7 @@ Only want this plugin, not the others? `agy plugin install <this repo's URL>` is
 | `gmail`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `gcalendar` (official) | same connectors as Claude |
 | `firebase`, `gemini-api` (official) | Firebase and Gemini API tools |
 | `pip install graphifyy` (if `graphify` is missing) | CLI the graphify skill runs |
+| Gemini CLI extension `ponytail` (if `gemini` is installed and it is missing) | ponytail rules in every Gemini CLI session (used by agy-delegate). Replaces a hand-made `~/.gemini/GEMINI.md`; don't create one. |
 
 Plugins already installed are skipped; `claude-parity` itself is always reinstalled so the newest version lands.
 

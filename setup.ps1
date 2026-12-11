@@ -50,6 +50,19 @@ if (Get-Command graphify -ErrorAction SilentlyContinue) {
     if ($LASTEXITCODE -ne 0) { $failed += 'pip install graphifyy' }
 }
 
+# Gemini CLI gets ponytail's rules from its extension (replaces a hand-made ~/.gemini/GEMINI.md).
+if (-not (Get-Command gemini -ErrorAction SilentlyContinue)) {
+    Write-Host 'SKIP    ponytail Gemini CLI extension (gemini not installed)'
+} elseif (Test-Path (Join-Path $env:USERPROFILE '.gemini\extensions\ponytail')) {
+    Write-Host 'SKIP    ponytail Gemini CLI extension (already installed)'
+} elseif ($DryRun) {
+    Write-Host 'INSTALL gemini extensions install https://github.com/DietrichGebert/ponytail'
+} else {
+    Write-Host '== gemini extensions install https://github.com/DietrichGebert/ponytail'
+    gemini extensions install https://github.com/DietrichGebert/ponytail --consent
+    if ($LASTEXITCODE -ne 0) { $failed += 'gemini extension ponytail' }
+}
+
 if ($DryRun) { exit 0 }
 if ($failed) { Write-Host "FAILED: $($failed -join ', ')"; exit 1 }
 Write-Host 'Done. Restart Antigravity, sign in to the connectors, then start a new conversation so the rules load.'
