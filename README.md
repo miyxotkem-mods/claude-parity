@@ -114,3 +114,12 @@ To update: edit files here, bump `version` in `plugin.json`, commit and push. On
 ## Notes
 
 This is an unofficial fan project, not made by or affiliated with Anthropic or Google.
+
+## License
+
+MIT, except the two bundled skills, which keep their own Apache-2.0 license:
+
+- `skills/graphify`: [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify), see `skills/graphify/LICENSE` and `skills/graphify/NOTICE`.
+- `skills/impeccable`: [pbakaus/impeccable](https://github.com/pbakaus/impeccable), see `skills/impeccable/LICENSE`.
+
+Both are copies of what each project's own installer writes for Antigravity, which adapts paths and tool names; they are not otherwise changed.
